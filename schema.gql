@@ -1,0 +1,156 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input AdminLoginInput {
+  email: String!
+  password: String!
+  rememberMe: Boolean = false
+}
+
+type AuthResponse {
+  accessToken: String!
+  expiresIn: Float!
+  refreshToken: String!
+  user: User!
+}
+
+input CreateTodoInput {
+  description: String
+  dueDate: DateTime
+  priority: Priority!
+  title: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input LoginInput {
+  email: String!
+  password: String!
+  rememberMe: Boolean
+}
+
+type Mutation {
+  adminLogin(input: AdminLoginInput!): AuthResponse!
+  changePassword(newPassword: String!, oldPassword: String!): Boolean!
+  createTodo(input: CreateTodoInput!): Todo!
+  deactivateUser(userId: String!): User!
+  deleteTodo(id: String!): Boolean!
+  logout(refreshToken: String): Boolean!
+  refreshToken(refreshToken: String!): AuthResponse!
+  register(input: RegisterInput!): AuthResponse!
+  resetPassword(newPassword: String!, token: String!): Boolean!
+  toggleTodoComplete(id: String!): Todo!
+  updateTodo(id: String!, input: UpdateTodoInput!): Todo!
+  updateUserRole(role: Role!, userId: String!): User!
+  userLogin(input: LoginInput!): AuthResponse!
+}
+
+enum Priority {
+  HIGH
+  LOW
+  MEDIUM
+}
+
+type Query {
+  me: User!
+  todo(id: String!): Todo!
+  todoStats: TodoStats!
+  todos(filter: TodoFilter, limit: Int, offset: Int, sort: TodoSort): TodoConnection!
+  users(limit: Int, offset: Int): UsersConnection!
+}
+
+input RegisterInput {
+  email: String!
+  firstName: String!
+  lastName: String!
+  password: String!
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum SortDirection {
+  ASC
+  DESC
+}
+
+type Subscription {
+  todoAdded: Todo!
+  todoDeleted: String!
+  todoUpdated: Todo!
+}
+
+type Todo {
+  createdAt: DateTime!
+  description: String
+  dueDate: DateTime
+  id: ID!
+  isCompleted: Boolean!
+  priority: Priority!
+  title: String!
+  updatedAt: DateTime!
+  userId: String!
+}
+
+type TodoConnection {
+  hasNextPage: Boolean!
+  nodes: [Todo!]!
+  totalCount: Int!
+}
+
+input TodoFilter {
+  after: String
+  dueDateFrom: DateTime
+  dueDateTo: DateTime
+  isCompleted: Boolean
+  priority: Priority
+  search: String
+}
+
+input TodoSort {
+  direction: SortDirection!
+  field: TodoSortField!
+}
+
+enum TodoSortField {
+  CREATED_AT
+  DUE_DATE
+  PRIORITY
+  TITLE
+}
+
+type TodoStats {
+  completed: Int!
+  pending: Int!
+  total: Int!
+}
+
+input UpdateTodoInput {
+  description: String
+  dueDate: DateTime
+  priority: Priority
+  title: String
+}
+
+type User {
+  createdAt: DateTime!
+  email: String!
+  firstName: String!
+  id: ID!
+  isActive: Boolean!
+  lastName: String!
+  role: Role!
+  updatedAt: DateTime!
+}
+
+type UsersConnection {
+  hasNextPage: Boolean!
+  nodes: [User!]!
+  totalCount: Int!
+}
